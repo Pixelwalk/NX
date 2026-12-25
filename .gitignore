@@ -1,0 +1,28 @@
+# Build & packaging artifacts
+dist/
+build/
+*.egg-info/
+*.rpm
+*.deb
+*.pkg.tar.zst
+packaging/pkg/
+packaging/src/
+packaging/*.tar.gz
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS / editor metadata
+.DS_Store
+*.swp
+*.swo
+*~

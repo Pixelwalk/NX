@@ -1,0 +1,48 @@
+pkgname=nx
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native Linux companion app for Nothing audio devices"
+arch=('any')
+license=('MIT')
+depends=('python' 'python-gobject' 'gtk4' 'libadwaita' 'bluez')
+optdepends=(
+  'libpulse: PipeWire/PulseAudio volume sync via pactl'
+  'libnotify: desktop connection notification fallback'
+  'libayatana-appindicator: system tray icon support'
+)
+install=nx.install
+source=()
+sha256sums=()
+
+package() {
+  local repo_root
+  repo_root="$(cd "${startdir}/.." && pwd)"
+
+  install -d "${pkgdir}/usr/bin"
+  install -d "${pkgdir}/usr/share/nx/src"
+  install -d "${pkgdir}/usr/share/nx/assets"
+  install -d "${pkgdir}/usr/share/applications"
+
+  cp -r "${repo_root}/src/nx" "${pkgdir}/usr/share/nx/src/"
+  cp -r "${repo_root}/assets/devices" "${pkgdir}/usr/share/nx/assets/"
+  install -m 0644 "${repo_root}/packaging/io.github.pixelwalk.nx.desktop" \
+    "${pkgdir}/usr/share/applications/io.github.pixelwalk.nx.desktop"
+
+  python3 "${repo_root}/packaging/prepare-icons.py" \
+    "${repo_root}/NX icon.png" \
+    "${pkgdir}/usr/share/icons/hicolor"
+
+  cat > "${pkgdir}/usr/bin/nx" <<'EOF'
+#!/usr/bin/env bash
+export PYTHONPATH="/usr/share/nx/src${PYTHONPATH:+:${PYTHONPATH}}"
+exec python3 -m nx.ui.app "$@"
+EOF
+  chmod 0755 "${pkgdir}/usr/bin/nx"
+
+  cat > "${pkgdir}/usr/bin/nx-probe" <<'EOF'
+#!/usr/bin/env bash
+export PYTHONPATH="/usr/share/nx/src${PYTHONPATH:+:${PYTHONPATH}}"
+exec python3 -m nx.cli_probe "$@"
+EOF
+  chmod 0755 "${pkgdir}/usr/bin/nx-probe"
+}

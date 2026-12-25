@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Resolve repository root dynamically regardless of caller working directory.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="${SCRIPT_DIR}/src${PYTHONPATH:+:${PYTHONPATH}}"
+
+cmd="${1:-}"
+
+has_ui() {
+  python3 -c "import importlib.util, sys
+try:
+    sys.exit(0 if importlib.util.find_spec('nx.ui.app') else 1)
+except ModuleNotFoundError:
+    sys.exit(1)"
+}
+
+case "${cmd}" in
+  test)
+    shift || true
+    exec python3 -m unittest discover -s "${SCRIPT_DIR}/tests" -v "$@"
+    ;;
+  probe)
+    shift
+    exec python3 -m nx.cli_probe "$@"
+    ;;
+  "")
+    if has_ui; then
+      exec python3 -m nx.ui.app
+    else
+      echo "NX GTK4 GUI (nx.ui.app) is not yet implemented."
+      echo "Available commands:"
+      echo "  ./dev test             Run the unit test suite"
+      echo "  ./dev probe <args...>  Run the CLI verification probe (e.g. ./dev probe scan)"
+      exit 0
+    fi
+    ;;
+  *)
+    if has_ui; then
+      exec python3 -m nx.ui.app "$@"
+    else
+      echo "Unknown command: ${cmd}" >&2
+      echo "Usage: ./dev [test | probe <args...>]" >&2
+      exit 1
+    fi
+    ;;
+esac

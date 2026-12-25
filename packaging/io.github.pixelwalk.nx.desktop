@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=NX
+Comment=Native Linux companion app for Nothing audio devices
+Exec=nx
+Icon=nx
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=nothing;ear;headphones;bluetooth;anc;equalizer;
+StartupWMClass=dev.nx.Companion
+StartupNotify=true

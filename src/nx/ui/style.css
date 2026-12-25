@@ -1,0 +1,187 @@
+/* NX — Minimalist Nothing-inspired stylesheet for GTK4 / Libadwaita.
+ * Uses semantic Libadwaita CSS variables so light and dark modes adapt cleanly.
+ */
+
+.nx-sidebar {
+  background-color: var(--sidebar-bg-color);
+}
+
+.nx-brand-title {
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 1.05em;
+}
+
+.nx-brand-badge {
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--window-fg-color) 10%, transparent);
+  color: color-mix(in srgb, var(--window-fg-color) 75%, transparent);
+}
+
+.nx-nav-row {
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 2px 8px;
+}
+
+.nx-nav-row image {
+  color: var(--sidebar-fg-color);
+  opacity: 0.9;
+}
+
+.nx-nav-row:selected image {
+  opacity: 1.0;
+}
+
+.nx-hero-card {
+  border-radius: 18px;
+  padding: 24px 28px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--card-shade-color);
+}
+
+.nx-product-title {
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nx-product-subtitle {
+  font-size: 0.92em;
+  opacity: 0.7;
+}
+
+.nx-dot-connected {
+  color: #2ecc71;
+  font-size: 0.85em;
+}
+
+.nx-dot-disconnected {
+  color: color-mix(in srgb, var(--window-fg-color) 40%, transparent);
+  font-size: 0.85em;
+}
+
+.nx-dot-accent {
+  color: #d71921;
+  font-size: 0.85em;
+}
+
+.nx-battery-card {
+  border-radius: 14px;
+  padding: 14px 18px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--card-shade-color);
+  min-width: 112px;
+}
+
+.nx-battery-label {
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
+.nx-battery-value {
+  font-size: 1.45em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nx-bat-high {
+  color: #2ecc71;
+}
+
+.nx-bat-mid {
+  color: #e5a50a;
+}
+
+.nx-bat-low {
+  color: #d71921;
+}
+
+levelbar.nx-bat-high block.filled {
+  background-color: #2ecc71;
+}
+
+levelbar.nx-bat-mid block.filled {
+  background-color: #e5a50a;
+}
+
+levelbar.nx-bat-low block.filled {
+  background-color: #d71921;
+}
+
+.nx-battery-sub {
+  font-size: 0.78em;
+  opacity: 0.65;
+}
+
+.nx-chip {
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.nx-chip:checked {
+  background-color: var(--window-fg-color);
+  color: var(--window-bg-color);
+}
+
+.nx-section-title {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  opacity: 0.62;
+}
+
+.nx-card {
+  border-radius: 16px;
+  padding: 18px 20px;
+  background-color: var(--card-bg-color);
+  border: 1px solid var(--card-shade-color);
+}
+
+.nx-eq-band-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.9em;
+  min-width: 48px;
+}
+
+.nx-mono {
+  font-family: monospace;
+  font-size: 0.9em;
+}
+
+.nx-popup-window {
+  background-color: transparent;
+}
+
+.nx-popup-card {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background-color: var(--popover-bg-color, var(--card-bg-color));
+  border: 1px solid color-mix(in srgb, var(--window-fg-color) 16%, transparent);
+}
+
+.nx-popup-title {
+  font-size: 1.08em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.nx-popup-subtitle {
+  font-size: 0.8em;
+  opacity: 0.72;
+}
+
+.nx-popup-battery {
+  font-size: 0.88em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
