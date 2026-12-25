@@ -1,6 +1,9 @@
 # NX
 
 An unofficial, native Linux desktop companion app for Nothing audio devices, built with Python 3, GTK4, Libadwaita, BlueZ D-Bus, and Bluetooth Classic RFCOMM.
+<img width="1639" height="1148" alt="image" src="https://github.com/user-attachments/assets/8851645f-7f5a-409b-9c50-7e106d3842ab" />
+<img width="1639" height="1148" alt="image" src="https://github.com/user-attachments/assets/fd5b94c2-9ba4-4fd3-83b1-f10aa1861d8a" />
+<img width="1639" height="1148" alt="image" src="https://github.com/user-attachments/assets/df3be18f-240b-4453-92f7-183ec6ae07a7" />
 
 ## Features
 
@@ -20,7 +23,7 @@ An unofficial, native Linux desktop companion app for Nothing audio devices, bui
 | Nothing Ear (3) | `B173` | Live-verified (FW `1.0.1.69`) |
 | Nothing Ear (a) (2024) | `B162` | Profile & assets complete |
 
-### Proactively Added Nothing Lineup
+### Added other products in Nothing Lineup
 | Model | Internal ID | Matching |
 | :--- | :--- | :--- |
 | Nothing Ear (1) | `B181` | Model ID & name |
@@ -31,8 +34,6 @@ An unofficial, native Linux desktop companion app for Nothing audio devices, bui
 | Nothing Ear (3a) | — | Name/alias |
 | Nothing Headphone (1) | — | Name/alias |
 | Nothing Headphone (a) | — | Name/alias |
-
-> **Note:** CMF devices are deferred to v2. Unverified opcodes on newer firmware (`READ_ANC`, `READ_CUSTOM_EQ`, `READ_LOW_LATENCY`, `READ_IN_EAR`, `READ_GESTURES`, `SET_GESTURE`) are safely gated off per device profile until confirmed on hardware.
 
 ## Installation
 
